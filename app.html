@@ -495,6 +495,14 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
 .mio[data-stage="1"] .st-1,.mio[data-stage="2"] .st-2,.mio[data-stage="3"] .st-3,.mio[data-stage="4"] .st-4,.mio[data-stage="5"] .st-5,.mio[data-stage="6"] .st-6,
 .mio[data-stage="robot"] .st-robot,.mio[data-stage="robot"] .bgfull,.mio[data-stage="badminton"] .st-badminton,.mio[data-stage="badminton"] .bgfull,.mio[data-stage="mecha"] .st-mecha,.mio[data-stage="mecha"] .bgfull,.mio[data-stage="cat"] .st-5,.mio[data-stage="cat"] .st-cat,.mio[data-stage="cat"] .bgfull,.mio[data-stage="balloon"] .st-balloon,.mio[data-stage="grandma"] .st-grandma,.mio[data-stage="grandma"] .bgfull,.mio[data-stage="officer"] .st-officer,.mio[data-stage="boost"] .st-boost,.mio[data-stage="boost"] .bgfull,.mio[data-stage="abroad"] .st-abroad,.mio[data-stage="abroad"] .bgfull,.mio[data-stage="tank"] .st-tank,.mio[data-stage="tank"] .bgfull,
 .mio[data-stage="4"] .bgfull,.mio[data-stage="5"] .bgfull,.mio[data-stage="6"] .bgfull{display:inline}
+.mio[data-stage="big"] .st-big,.mio[data-stage="big"] .bgfull,.mio[data-stage="judo"] .st-judo,.mio[data-stage="judo"] .bgfull,
+.mio[data-stage="robohead"] .st-5,.mio[data-stage="robohead"] .st-robohead,.mio[data-stage="robohead"] .bgfull,
+.mio[data-stage="gun"] .st-5,.mio[data-stage="gun"] .st-gun,.mio[data-stage="gun"] .bgfull,.mio[data-stage="pm"] .st-pm,
+.mio[data-stage="eraser"] .st-eraser,.mio[data-stage="eraser"] .bgfull,.mio[data-stage="plamo"] .st-plamo,
+.mio[data-stage="gekiga"] .st-5,.mio[data-stage="gekiga"] .st-gekiga,.mio[data-stage="gekiga"] .bgfull,
+.mio[data-stage="saber"] .st-5,.mio[data-stage="saber"] .st-saber,.mio[data-stage="saber"] .bgfull{display:inline}
+/* レベルごとの変身（Lv.27〜）：黒板消しは顔も体も全部入れかわる */
+.mio[data-stage="eraser"] > :not(.st-eraser):not(.bgfull):not(.sparkle){display:none!important}
 .grow{display:flex;flex-direction:column;gap:6px;padding:14px 16px;text-align:left;width:100%;background:linear-gradient(160deg,#fff 55%,#EDE9FF)}
 .grow .ttl{font-family:var(--display);font-size:18px;line-height:1.3}
 .grow .sub{font-size:14px;font-weight:700;color:var(--soft)}
@@ -859,6 +867,108 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
         <circle cx="152" cy="312" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
       </g>
       <rect x="91" y="160" width="18" height="22" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3"/>
+      <g class="st st-big">
+        <path d="M50 392 L50 436 L96 436 L98 392Z M102 392 L104 436 L150 436 L150 392Z" fill="#2F3A66" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M44 432 L98 432 L98 450 L40 450 Q40 438 44 432Z M102 432 L156 432 Q160 438 160 450 L102 450Z" fill="#7A4E2A" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M24 398 L20 232 C20 196 58 172 90 168 L110 168 C142 172 180 196 180 232 L176 398Z" fill="#E5484D" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 384 L176 384" stroke="#B83236" stroke-width="4"/>
+        <path d="M80 168 C84 184 116 184 120 168" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M60 236 q20 14 38 2 M102 238 q18 12 38 -2" fill="none" stroke="#B83236" stroke-width="3" stroke-linecap="round"/>
+        <text x="100" y="330" text-anchor="middle" font-size="34" font-family="Dela Gothic One, sans-serif" fill="#fff" stroke="#1C1B33" stroke-width="1.2">BIG</text>
+        <path d="M26 206 C4 222 2 280 8 336 L38 336 C36 290 40 250 50 226Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M174 206 C196 222 198 280 192 336 L162 336 C164 290 160 250 150 226Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M12 262 q12 -8 24 4 M188 262 q-12 -8 -24 4" fill="none" stroke="#1C1B33" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="22" cy="348" r="15" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3"/>
+        <circle cx="178" cy="348" r="15" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3"/>
+        <text x="172" y="190" text-anchor="middle" font-size="14" font-family="Dela Gothic One, sans-serif" fill="#E5484D" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(12 172 190)">ムキッ</text>
+      </g>
+      <g class="st st-judo">
+        <path d="M52 300 L148 300 L146 432 L106 432 L100 334 L94 432 L54 432Z" fill="#fff" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="76" cy="442" rx="20" ry="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <ellipse cx="124" cy="442" rx="20" ry="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M46 312 L54 196 C58 182 78 176 92 174 L108 174 C122 176 142 182 146 196 L154 312Z" fill="#F7F5EE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M88 176 L100 214 L112 176Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2"/>
+        <path d="M112 176 L120 176 L84 300 L74 296Z" fill="#E9E4D4" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 176 L88 176 L112 270 L104 274Z" fill="#E9E4D4" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="128" y="226" text-anchor="middle" font-size="14" font-weight="900" font-family="Zen Maru Gothic, sans-serif" fill="#E5484D">柔</text>
+        <rect x="46" y="268" width="108" height="14" fill="#1C1B33"/>
+        <rect x="90" y="264" width="20" height="22" rx="3" fill="#1C1B33"/>
+        <path d="M94 284 L84 322 L94 324 L102 286Z M106 284 L118 320 L108 324 L98 286Z" fill="#1C1B33"/>
+        <path d="M56 198 C40 230 38 262 40 292 L64 294 C64 264 66 236 72 208Z" fill="#F7F5EE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M144 198 C160 230 162 262 160 292 L136 294 C136 264 134 236 128 208Z" fill="#F7F5EE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="52" cy="302" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="148" cy="302" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <g class="st st-gun">
+        <path d="M62 192 L142 294" stroke="#8A5A2B" stroke-width="12" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#1C1B33" stroke-width="1.5"><rect x="74" y="200" width="5" height="13" transform="rotate(-38 76 206)"/><rect x="90" y="220" width="5" height="13" fill="#FF9EBB" transform="rotate(-38 92 226)"/><rect x="106" y="240" width="5" height="13" transform="rotate(-38 108 246)"/><rect x="122" y="260" width="5" height="13" fill="#FFD23F" transform="rotate(-38 124 266)"/></g>
+        <path d="M62 240 L28 232 L22 270 L62 266Z" fill="#8A5A2B" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="74" y="226" width="60" height="9" rx="2" fill="#4C5A78" stroke="#1C1B33" stroke-width="2"/>
+        <rect x="60" y="234" width="98" height="34" rx="6" fill="#6B7A8F" stroke="#1C1B33" stroke-width="3"/>
+        <rect x="156" y="242" width="32" height="14" rx="2" fill="#4C5A78" stroke="#1C1B33" stroke-width="2.5"/>
+        <g fill="#2B3550"><circle cx="164" cy="249" r="2"/><circle cx="172" cy="249" r="2"/><circle cx="180" cy="249" r="2"/></g>
+        <rect x="186" y="238" width="10" height="22" rx="2" fill="#2B3550" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="100" cy="284" r="20" fill="#FFD23F" stroke="#1C1B33" stroke-width="3"/>
+        <text x="100" y="288" text-anchor="middle" font-size="9" font-weight="900" font-family="Zen Maru Gothic, sans-serif" fill="#1C1B33">チョーク</text>
+        <rect x="128" y="266" width="12" height="26" rx="3" fill="#2B3550" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="66" cy="262" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="134" cy="292" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <g stroke="#1C1B33" stroke-width="1.5"><rect x="166" y="216" width="15" height="5" fill="#fff" transform="rotate(-22 173 218)"/><rect x="176" y="200" width="15" height="5" fill="#FF9EBB" transform="rotate(-30 183 202)"/><rect x="160" y="192" width="15" height="5" fill="#FFD23F" transform="rotate(-26 167 194)"/></g>
+        <text x="40" y="188" text-anchor="middle" font-size="16" font-family="Dela Gothic One, sans-serif" fill="#E5484D" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(-10 40 188)">ダダダ</text>
+      </g>
+      <g class="st st-pm">
+        <path d="M50 304 L56 196 C60 182 78 176 92 174 L108 174 C122 176 140 182 144 196 L150 304Z" fill="#23283F" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M86 176 L100 232 L114 176Z" fill="#fff" stroke="#1C1B33" stroke-width="2"/>
+        <path d="M96 182 L104 182 L107 222 L100 232 L93 222Z" fill="#E5484D" stroke="#1C1B33" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M86 176 L76 216 L90 222 L100 240 M114 176 L124 216 L110 222 L100 240" fill="none" stroke="#11142A" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="128" cy="210" r="4" fill="#FFD23F" stroke="#1C1B33" stroke-width="1.5"/>
+        <path d="M56 198 C46 232 44 264 46 290 L62 292 C62 266 64 236 70 208Z M144 198 C154 232 156 264 154 290 L138 292 C138 266 136 236 130 208Z" fill="#23283F" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M36 296 L164 296 L154 452 L46 452Z" fill="#7A4E2A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="28" y="286" width="144" height="12" rx="2" fill="#5A3A1E" stroke="#1C1B33" stroke-width="2.5"/>
+        <rect x="60" y="330" width="80" height="34" rx="3" fill="#FFD23F" stroke="#1C1B33" stroke-width="2.5"/>
+        <text x="100" y="353" text-anchor="middle" font-size="16" font-family="Dela Gothic One, sans-serif" fill="#1C1B33">ミオ総理</text>
+        <circle cx="56" cy="288" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="144" cy="288" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M92 286 C90 270 86 262 84 254 M108 286 C110 270 114 262 116 254" fill="none" stroke="#1C1B33" stroke-width="3"/>
+        <ellipse cx="84" cy="249" rx="5" ry="7" fill="#3A3A48" stroke="#1C1B33" stroke-width="2"/>
+        <ellipse cx="116" cy="249" rx="5" ry="7" fill="#3A3A48" stroke="#1C1B33" stroke-width="2"/>
+        <g font-size="11" font-weight="900" font-family="Zen Maru Gothic, sans-serif" fill="#FFB020" stroke="#1C1B33" stroke-width=".6"><text x="26" y="196">パシャ</text><text x="150" y="182">パシャ</text></g>
+        <path d="M22 210 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z M178 196 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#fff" stroke="#1C1B33" stroke-width="1.5"/>
+      </g>
+      <g class="st st-plamo">
+        <path d="M8 20 L192 20 L192 452 L8 452Z" fill="none" stroke="#9AA3B8" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M100 20 L100 46 M8 302 L42 302 M192 302 L158 302 M8 440 L46 440 M192 440 L154 440" stroke="#9AA3B8" stroke-width="4"/>
+        <rect x="14" y="26" width="34" height="14" rx="2" fill="#9AA3B8"/>
+        <text x="31" y="37" text-anchor="middle" font-size="9" font-weight="900" font-family="Zen Maru Gothic, sans-serif" fill="#fff">A-1</text>
+        <text x="186" y="36" text-anchor="end" font-size="9" font-weight="900" font-family="Zen Maru Gothic, sans-serif" fill="#6A7390">1/144 MIO-01</text>
+        <rect x="58" y="300" width="34" height="128" rx="6" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3"/>
+        <rect x="108" y="300" width="34" height="128" rx="6" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M62 392 L88 392 M112 392 L138 392 M75 404 L75 424 M125 404 L125 424" stroke="#9AA3B8" stroke-width="2"/>
+        <circle cx="75" cy="360" r="8" fill="#7D78AE" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="125" cy="360" r="8" fill="#7D78AE" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M50 424 L98 424 L100 448 L46 448Z M102 424 L150 424 L154 448 L100 448Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M52 294 L56 196 C60 182 78 176 92 174 L108 174 C122 176 140 182 144 196 L148 294Z" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M66 196 L134 196 L128 246 L72 246Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="100" y="226" text-anchor="middle" font-size="12" font-family="Dela Gothic One, sans-serif" fill="#fff">MIO-01</text>
+        <path d="M100 246 L100 288 M70 264 L90 264 M110 264 L130 264" stroke="#9AA3B8" stroke-width="2"/>
+        <rect x="52" y="288" width="96" height="16" fill="#5E5A8C" stroke="#1C1B33" stroke-width="2.5"/>
+        <rect x="92" y="288" width="16" height="16" fill="#FFD23F" stroke="#1C1B33" stroke-width="2"/>
+        <path d="M56 198 C46 232 44 264 46 296 L62 298 C62 266 64 236 70 208Z M144 198 C154 232 156 264 154 296 L138 298 C138 266 136 236 130 208Z" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="52" cy="250" r="6" fill="#5E5A8C" stroke="#1C1B33" stroke-width="2"/><circle cx="148" cy="250" r="6" fill="#5E5A8C" stroke="#1C1B33" stroke-width="2"/>
+        <ellipse cx="58" cy="194" rx="18" ry="11" fill="#7D78AE" stroke="#1C1B33" stroke-width="3"/><ellipse cx="142" cy="194" rx="18" ry="11" fill="#7D78AE" stroke="#1C1B33" stroke-width="3"/>
+        <circle cx="52" cy="304" r="9" fill="#C3CBDC" stroke="#1C1B33" stroke-width="2.5"/><circle cx="148" cy="304" r="9" fill="#C3CBDC" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <g class="st st-saber">
+        <path d="M50 296 L12 136" stroke="#FF4F8B" stroke-width="18" stroke-linecap="round" opacity=".35"/>
+        <path d="M50 296 L12 136" stroke="#FFE0EB" stroke-width="6" stroke-linecap="round"/>
+        <path d="M150 296 L188 136" stroke="#2FD8C8" stroke-width="18" stroke-linecap="round" opacity=".35"/>
+        <path d="M150 296 L188 136" stroke="#E6FFFB" stroke-width="6" stroke-linecap="round"/>
+        <rect x="47" y="292" width="11" height="28" rx="3" fill="#C3CBDC" stroke="#1C1B33" stroke-width="2.5" transform="rotate(-13 52 306)"/>
+        <rect x="142" y="292" width="11" height="28" rx="3" fill="#C3CBDC" stroke="#1C1B33" stroke-width="2.5" transform="rotate(13 148 306)"/>
+        <circle cx="53" cy="304" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="147" cy="304" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <text x="100" y="190" text-anchor="middle" font-size="14" font-family="Dela Gothic One, sans-serif" fill="#2F43A0" stroke="#fff" stroke-width="3" paint-order="stroke">ブォン！</text>
+      </g>
       <!-- face -->
       <path d="M52 104 C52 72 74 58 100 58 C126 58 148 72 148 104 C148 134 130 156 100 164 C70 156 52 134 52 104Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
       <!-- ear + stud -->
@@ -969,6 +1079,58 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
       </g></g>
       <g class="st st-badminton">
         <path d="M52 86 C70 76 130 76 148 86 L148 96 C130 86 70 86 52 96Z" fill="#FF4F8B" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g class="st st-robohead">
+        <path d="M54 98 L146 98 L146 140 C146 156 128 166 100 166 C72 166 54 156 54 140Z" fill="#C3CBDC" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="62" y="108" width="76" height="28" rx="12" fill="#1C2440" stroke="#1C1B33" stroke-width="2.5"/>
+        <g class="led led-n"><rect x="72" y="117" width="16" height="9" rx="3" fill="#5FF2E0"/><rect x="112" y="117" width="16" height="9" rx="3" fill="#5FF2E0"/></g>
+        <g class="led led-h" fill="none" stroke="#5FF2E0" stroke-width="4" stroke-linecap="round"><path d="M72 127 q8 -11 16 0 M112 127 q8 -11 16 0"/></g>
+        <g class="led led-o" stroke="#FF7C9C" stroke-width="3.5" stroke-linecap="round"><path d="M74 115 l12 12 M86 115 l-12 12 M114 115 l12 12 M126 115 l-12 12"/></g>
+        <rect x="82" y="144" width="36" height="10" rx="3" fill="#4C5A78" stroke="#1C1B33" stroke-width="2"/>
+        <path d="M90 144 L90 154 M100 144 L100 154 M110 144 L110 154" stroke="#C3CBDC" stroke-width="2"/>
+        <rect x="62" y="140" width="10" height="6" rx="1" fill="#FF9EBB"/><rect x="128" y="140" width="10" height="6" rx="1" fill="#FF9EBB"/>
+        <g fill="#8A94AA" stroke="#1C1B33" stroke-width="1.2"><circle cx="60" cy="104" r="3"/><circle cx="140" cy="104" r="3"/><circle cx="62" cy="154" r="3"/><circle cx="138" cy="154" r="3"/></g>
+        <circle cx="150" cy="124" r="8" fill="#4C7DFF" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M156 118 L168 100" stroke="#1C1B33" stroke-width="2.5"/><circle class="antenna" cx="169" cy="98" r="4" fill="#FF4F8B" stroke="#1C1B33" stroke-width="2"/>
+      </g>
+      <g class="st st-gun">
+        <path d="M60 113 L96 113 L94 127 C88 134 70 134 64 127Z M104 113 L140 113 L136 127 C130 134 112 134 106 127Z" fill="#1C1B33" stroke="#1C1B33" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M96 116 L104 116" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M68 118 l12 0 M110 118 l12 0" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+      </g>
+      <g class="st st-gekiga">
+        <path d="M55 104 L145 104 L145 128 C142 146 128 158 100 164 C72 158 58 146 55 128Z" fill="#FFE6DA"/>
+        <path d="M60 106 L95 114 L95 121 L62 114Z M140 106 L105 114 L105 121 L138 114Z" fill="#1C1B33"/>
+        <path d="M66 124 L93 123 L88 131 L70 131Z M134 124 L107 123 L112 131 L130 131Z" fill="#fff" stroke="#1C1B33" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="81" cy="127" r="2.6" fill="#1C1B33"/><circle cx="119" cy="127" r="2.6" fill="#1C1B33"/>
+        <path d="M70 135 L88 135 M112 135 L130 135" stroke="#1C1B33" stroke-width="1.5"/>
+        <path d="M101 124 L95 143 L103 144" fill="none" stroke="#1C1B33" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M86 153 L114 152" stroke="#1C1B33" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M90 158 L110 158" stroke="#1C1B33" stroke-width="1.4"/>
+        <g stroke="#1C1B33" stroke-width="1.6" stroke-linecap="round"><path d="M60 136 l8 -6 M60 143 l10 -8 M62 150 l10 -8 M66 156 l8 -6 M140 136 l-8 -6 M140 143 l-10 -8 M138 150 l-10 -8 M134 156 l-8 -6"/></g>
+        <path d="M88 162 q12 6 24 0" fill="none" stroke="#1C1B33" stroke-width="1.6"/>
+        <path d="M142 96 q6 10 0 16 q-6 -6 0 -16Z" fill="#9FD8FF" stroke="#1C1B33" stroke-width="2"/>
+        <g font-size="22" font-family="Dela Gothic One, sans-serif" fill="#1C1B33" opacity=".85"><text x="10" y="120">ゴ</text><text x="16" y="152">ゴ</text><text x="166" y="118">ゴ</text><text x="162" y="150">ゴ</text></g>
+      </g>
+      <g class="st st-eraser">
+        <g fill="#fff" stroke="#C9CCD8" stroke-width="2"><circle cx="40" cy="430" r="16"/><circle cx="64" cy="442" r="12"/><circle cx="150" cy="438" r="14"/><circle cx="172" cy="424" r="12"/></g>
+        <path d="M8 380 l20 0 M4 398 l24 0 M172 384 l22 0 M176 402 l18 0" stroke="#9AA0B8" stroke-width="3" stroke-linecap="round"/>
+        <rect x="30" y="360" width="140" height="56" rx="6" fill="#A7A9B6" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M30 374 L170 374 M30 388 L170 388 M30 402 L170 402" stroke="#8B8D9C" stroke-width="3"/>
+        <path d="M44 368 q10 -4 20 0 M120 396 q12 -4 24 0 M80 410 q8 -3 16 0" stroke="#fff" stroke-width="4" opacity=".85" fill="none" stroke-linecap="round"/>
+        <rect x="34" y="110" width="132" height="256" rx="18" fill="#2F43A0" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M30 156 C30 92 62 64 100 64 C138 64 170 92 170 156 L160 144 L154 164 L142 140 L134 162 L122 138 L112 164 L100 138 L88 164 L78 138 L66 162 L58 140 L46 164 L40 144Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="128" y="82" width="20" height="6" rx="3" fill="#FF9EBB" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 138 85)"/>
+        <rect x="130" y="92" width="18" height="5" rx="2.5" fill="#FFD23F" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 139 94)"/>
+        <ellipse cx="100" cy="236" rx="52" ry="50" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3"/>
+        <g class="bf-n"><ellipse cx="80" cy="228" rx="6" ry="8" fill="#1C1B33"/><ellipse cx="120" cy="228" rx="6" ry="8" fill="#1C1B33"/><circle cx="82" cy="225" r="2.2" fill="#fff"/><circle cx="122" cy="225" r="2.2" fill="#fff"/></g>
+        <g class="bf-h" fill="none" stroke="#1C1B33" stroke-width="4" stroke-linecap="round"><path d="M70 232 q10 -12 20 0 M110 232 q10 -12 20 0"/></g>
+        <ellipse cx="66" cy="250" rx="9" ry="5" fill="#FF9EBB" opacity=".7"/><ellipse cx="134" cy="250" rx="9" ry="5" fill="#FF9EBB" opacity=".7"/>
+        <path d="M92 256 q8 8 16 0" fill="none" stroke="#1C1B33" stroke-width="3" stroke-linecap="round"/>
+        <rect x="64" y="302" width="72" height="24" rx="3" fill="#fff" stroke="#1C1B33" stroke-width="2.5"/>
+        <text x="100" y="319" text-anchor="middle" font-size="13" font-family="Dela Gothic One, sans-serif" fill="#2F43A0">ミオ</text>
+        <path d="M34 250 L16 236 M166 250 L184 236" stroke="#1C1B33" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="14" cy="234" r="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="186" cy="234" r="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
       </g>
       <g class="sparkle" fill="#FFD23F" stroke="#1C1B33" stroke-width="2" stroke-linejoin="round">
         <path d="M22 58 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/>
