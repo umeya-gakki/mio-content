@@ -538,6 +538,16 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
 .diary ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .diary li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:14px;font-weight:700;border-bottom:2px dotted #D6D4E6;padding-bottom:8px}
 .diary li span{font-family:var(--display);font-size:13px;color:var(--pink)}
+.quotes .qcard1{border-bottom:2px dotted #D6D4E6;padding-bottom:8px}
+.quotes p{margin:0 0 3px;font-size:14px;font-weight:700}
+.quotes .qtext{font-size:15px}
+.quotes .qfrom,.quotes .qorig{font-size:12px;color:var(--soft)}
+.quotes .qmio{color:var(--pink);font-size:13px}
+#say small{display:block}
+#say .qtlabel{font-size:11px;color:var(--pink);letter-spacing:.06em}
+#say .qt{font-size:15px;color:var(--ink)}
+#say .qtby{font-size:11px;color:var(--soft);text-align:right}
+#say .qtmio{font-size:13px;color:var(--ink);margin-top:4px;padding-top:4px;border-top:1.5px dashed #CFCBE6}
 .advice{padding:12px 16px;background:#E9FBF6;display:flex;flex-direction:column;gap:2px}
 .advice .lbl{font-size:12px;font-weight:900;color:#0E8C7A;letter-spacing:.06em}
 .advice p{margin:0;font-weight:700;font-size:15px}
@@ -1494,7 +1504,7 @@ function paintLetterBtn(fromFetch){
   b.classList.toggle("todo", n > 0);
   b.querySelector(".lsub").textContent = n ? `ミオからお返事がとどいてるよ！（${n}通）` : wait ? "お返事は夜に書くね。楽しみに待っててね" : "なんでも話しかけてね。お返事は夜にとどくよ";
   b.querySelector(".q").textContent = n ? "💌" : "✉️";
-  if (fromFetch && n && !letterMsgShown) { letterMsgShown = true; say(`${NAME}、お手紙のお返事を書いたよ！ 読んでみてね`, "happy"); }
+  if (fromFetch && n && !letterMsgShown && !quoteShowing()) { letterMsgShown = true; say(`${NAME}、お手紙のお返事を書いたよ！ 読んでみてね`, "happy"); }
 }
 function fmtLetterDate(iso){ const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`; }
 function letterView(){
@@ -1690,8 +1700,8 @@ function hobbyLine(){
 }
 function greet(){
   /* 病気でテストを休んだあと：1回目は休むことを優先、別の日に開いたら「期末で成果を出そう」 */
-  if (S.absentGreet === 1) { S.absentGreet = 2; S.absentDay = dayStr(); save(); say(`${NAME}、体はだいじょうぶ？ テストのことは気にしないで、いまはゆっくり休んでね。ここまでがんばった力は、ちゃんと${NAME}の中に残ってるよ`, "happy"); return; }
-  if (S.absentGreet === 2 && S.absentDay !== dayStr()) { S.absentGreet = 0; save(); say(`元気になってきた？ 次は期末テストで成果を出そう！ 「ミオと一緒にやってから、こんなに点数が上がったよ」って、お父さんとお母さんに言えるようにしようね。毎日続けた分だけ、ちゃんと力になってるよ`, "happy"); return; }
+  if (S.absentGreet === 1) { S.absentGreet = 2; S.absentDay = dayStr(); S.quoteCheck = dayStr(); save(); say(`${NAME}、体はだいじょうぶ？ テストのことは気にしないで、いまはゆっくり休んでね。ここまでがんばった力は、ちゃんと${NAME}の中に残ってるよ`, "happy"); return; }
+  if (S.absentGreet === 2 && S.absentDay !== dayStr()) { S.absentGreet = 0; S.quoteCheck = dayStr(); save(); say(`元気になってきた？ 次は期末テストで成果を出そう！ 「ミオと一緒にやってから、こんなに点数が上がったよ」って、お父さんとお母さんに言えるようにしようね。毎日続けた分だけ、ちゃんと力になってるよ`, "happy"); return; }
   const gap = daysSince(S.lastDay);
   const bi = boostInfo();
   if (bi && (gap === null || gap <= 1)) { say(boostLine(bi), "happy"); return; }
@@ -2018,6 +2028,78 @@ function pickRangeStage(t){
   const score = id => { const a=stageAcc(id,14); return (S.best[id]||0)*30 + (a.acc===null?0:a.acc) + Math.random()*20; };
   return stageById(ids.sort((a,b)=>score(a)-score(b))[0]);
 }
+/* ---------- ミオの日記の新しいページのお知らせ と ミオの好きな言葉 ---------- */
+/* どちらもサーバーの記録を読みこめたとき（KOUちゃんの端末）だけ記録する */
+const canRemember = () => ROLE === "kid" && (!SERVER || cloudOK);
+const DIARY_OLD_MAX = 20; /* このお知らせを作る前の日記は Lv.20 まで */
+let diaryNews = 0;
+const diaryLevels = () => Object.keys(LV_ITEMS).map(Number).filter(l=>l<=curLv());
+function checkDiaryNews(){
+  if (!canRemember()) return;
+  const seen = S.diarySeen === undefined ? DIARY_OLD_MAX : S.diarySeen;
+  const lvs = diaryLevels(), n = lvs.filter(l=>l>seen).length;
+  const top = n || S.diarySeen === undefined ? Math.max(0, ...lvs) : seen;
+  if (n) diaryNews = n;
+  if (top !== S.diarySeen) { S.diarySeen = top; save(); }
+}
+let QUOTES = [];
+const quoteShowing = () => !!$("say").querySelector(".qt");
+const streakMark = n => n===30 || n===50 || n===365 || (n>=100 && n%50===0);
+function pickQuote(){
+  const Z = S.quotes || {seen:{}, used:[], last:""};
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const b = boostInfo(), nx = nextTest();
+  if (S.absentGreet) return null;
+  if (!b && rareToday()) return null;
+  /* テストの前日は testWeek の言葉を優先（テストごとに1回。間かくは気にしない） */
+  if (nx && daysUntil(nx.date) === 1 && Z.testFor !== nx.id) {
+    const tw = QUOTES.filter(q=>q.when==="testWeek" && !Z.used.includes(q.id));
+    if (tw.length) return {q: pick(tw), testId: nx.id};
+  }
+  if (b) return null;
+  if (Z.last && daysSince(Z.last) < 5) return null;
+  let used = Z.used;
+  let rest = QUOTES.filter(q=>q.when!=="testWeek" && !used.includes(q.id));
+  if (!rest.length) { used = Z.lastId ? [Z.lastId] : []; rest = QUOTES.filter(q=>q.when!=="testWeek" && !used.includes(q.id)); }
+  const of = w => rest.filter(q=>q.when===w);
+  const L = S.log && S.log[dayStr(y)];
+  const streakNow = S.lastDay===dayStr() ? S.streak : S.lastDay===dayStr(y) ? S.streak+1 : 0;
+  let pool = [];
+  if (L && L.n>0 && L.ok/L.n < 0.6) pool = of("afterMiss");
+  if (!pool.length && streakMark(streakNow)) pool = of("streak");
+  if (!pool.length) pool = of("any");
+  if (!pool.length) pool = rest;
+  return pool.length ? {q: pick(pool), used} : null;
+}
+/* その日はじめてホームを開いたときに1回だけ確かめる */
+function showQuote(){
+  if (!QUOTES.length || !canRemember() || !$("growBtn")) return;
+  const t = dayStr(); if (S.quoteCheck === t) return;
+  S.quoteCheck = t;
+  const r = pickQuote();
+  if (r) {
+    const Z = S.quotes || {seen:{}, used:[], last:""};
+    Z.seen[r.q.id] = Z.seen[r.q.id] || t;
+    Z.used = (r.used || Z.used).concat(r.q.id);
+    Z.last = t; Z.lastId = r.q.id;
+    if (r.testId) Z.testFor = r.testId;
+    S.quotes = Z;
+    const el = $("say"); el.textContent = "";
+    [["qtlabel","ミオの好きな言葉"], ["qt",`「${r.q.text}」`], ["qtby",r.q.by], ["qtmio",r.q.mio]].forEach(([c,x])=>{ const e=document.createElement("small"); e.className=c; e.textContent=x; el.append(e); });
+    mio.dataset.mood = "happy";
+    mio.classList.remove("bounce"); void mio.getBoundingClientRect(); mio.classList.add("bounce");
+  }
+  save();
+}
+function quoteAlbumHTML(){
+  if (!QUOTES.length) return "";
+  const seen = (S.quotes && S.quotes.seen) || {};
+  const got = QUOTES.filter(q=>seen[q.id]).sort((a,b)=>new Date(seen[b.id].replace(/-/g,"/")) - new Date(seen[a.id].replace(/-/g,"/")));
+  return `<section class="panel diary quotes"><h2>ミオの好きな言葉 <span style="font-size:14px">${got.length} / ${QUOTES.length}</span></h2>
+    ${got.length ? got.map(q=>`<div class="qcard1"><p class="qtext">「${esc(q.text)}」</p><p class="qfrom">${esc(q.by)}　${esc(q.src)}</p>${q.orig ? `<p class="qorig">${esc(q.orig)}</p>` : ""}<p class="qmio">ミオ：${esc(q.mio)}</p></div>`).join("")
+      : `<p class="pnote" style="margin:0">ミオがときどき教えてくれる言葉が、ここに集まるよ</p>`}</section>`;
+}
+
 /* テスト前・特訓モード（テスト7日前から当日まで。範囲が入っているときだけ） */
 function boostInfo(){
   const nx = nextTest(); if (!nx) return null;
@@ -2547,6 +2629,7 @@ function home(){
   if (!S.placed) { intro(); return; }
   screen = "home";
   touchToday(); renderTop();
+  checkDiaryNews();
   const wrongN = Object.keys(S.wrong).length;
   const acc = S.today.n ? Math.round(S.today.ok/S.today.n*100)+"%" : "－";
   const sessions = Math.min(3, S.today.sessions);
@@ -2554,6 +2637,7 @@ function home(){
   const sub = sk => { const st=SUBJECTS[sk].stages; const got=st.reduce((a,s)=>a+(S.best[s.id]||0),0); return `★ ${got} / ${st.length*3}`; };
   view.innerHTML = `
     <button class="startbtn" id="todayBtn"><b>今日の1回 スタート！</b><span>ガチャで、5教科から1問ずつ、今日の5問がきまるよ</span></button>
+    ${diaryNews ? `<button class="panel askbtn pgbtn todo" id="diaryBtn"><span class="q">📔</span><span><b>ミオの日記に新しいページが${diaryNews}本増えたよ！</b><br><span>アルバムで読めるよ</span></span></button>` : ""}
     <section class="panel today">
       <div class="goal"><h2>今日のミッション</h2><small>1回5問 × 3回クリアでミッション達成</small>
         <div class="dots">${[0,1,2].map(i=>`<span class="${i<sessions?'on':''}"></span>`).join("")}</div>${(()=>{ const t = totalSolved(), nx = nextMilestone(t), pv = prevMilestone(t);
@@ -2604,6 +2688,8 @@ function home(){
   if ($("saveBtn")) $("saveBtn").onclick = saveToFile;
   if (wrongN) $("rev").onclick = startReview;
   $("growBtn").onclick = album;
+  if ($("diaryBtn")) $("diaryBtn").onclick = ()=>{ diaryNews = 0; album(); $("diary").scrollIntoView(); };
+  const gapDays = daysSince(S.lastDay);
   if (!greeted) { greeted = true; greet(); }
   else if (boostInfo() && !pendingResult()) say(boostInfo().phase==="eve" && S.today.sessions ? `がんばったよ、${NAME}。ほんとにがんばった！ 今日はもう十分。明日のために、早めに寝ようね` : boostLine(boostInfo()), "happy");
   else if (S.today.sessions>=3) say("今日のミッション達成！えらすぎる！もっとやる？","happy");
@@ -2612,6 +2698,8 @@ function home(){
   else if (weakStages()[0] && !S.today.skipWeak) say(`KOUちゃん、ちょっと相談があるんだ。下の「ミオからの相談」を見てくれる？`);
   else if (wrongN>=3) say(`まちがえた問題が${wrongN}個たまってるよ。復習するとグンと伸びる！`);
   else say(pick(LINES.hello));
+  /* 2日以上あいた日は、おかえりのあいさつを読んでもらってから言葉を出す */
+  if (gapDays !== null && gapDays >= 2) setTimeout(showQuote, 8000); else showQuote();
 }
 
 function stageMap(sk){
@@ -2781,7 +2869,8 @@ function album(){
       <div class="rare-grid">${Object.keys(RARE).map(k => (S.rareSeen||{})[k]
         ? `<div class="rc">${miniLook(k, "happy")}<span>${esc(RARE[k].name)}</span><span class="pnote" style="margin:0">${esc(String(S.rareSeen[k]).replace(/^\d+-(\d+)-(\d+)$/,"$1月$2日"))}</span></div>`
         : `<div class="rc"><div class="qbox">？</div><span>？？？</span></div>`).join("")}</div></section>
-    <section class="panel diary"><h2>ミオの日記</h2><ol>${ownedItems().reverse().map(x=>`<li><span>${x.at}</span>${x.ep}</li>`).join("")}</ol></section>`;
+    ${quoteAlbumHTML()}
+    <section class="panel diary" id="diary"><h2>ミオの日記</h2><ol>${ownedItems().reverse().map(x=>`<li><span>${x.at}</span>${x.ep}</li>`).join("")}</ol></section>`;
   $("back").onclick = home;
   say(k < GROW.length-1 ? "わたしの成長、KOUちゃんのXPしだいなんだ。続き、見たい？" : "ここまで連れてきてくれて、ほんとにありがと。");
 }
@@ -3052,6 +3141,9 @@ function result(){
   if (nw) applyStage();
   const gifts = [];
   for (let l=Q.startLv+1; l<=lvNow; l++) if (LV_ITEMS[l]) gifts.push(LV_ITEMS[l]);
+  /* ここで知らせた日記は、ホームでもう一度知らせない（前の分がまだのときは、ホームでまとめて知らせる） */
+  if (S.diarySeen !== undefined && !Object.keys(LV_ITEMS).some(l=>+l>S.diarySeen && +l<=Q.startLv))
+    for (let l=Q.startLv+1; l<=lvNow; l++) if (LV_ITEMS[l]) S.diarySeen = Math.max(S.diarySeen, l);
   gifts.push(...claimStreakItems());
   save();
   view.innerHTML = `
@@ -3321,6 +3413,7 @@ function applyContent(c){
   for (const sk in SUBJECTS) SUBJECTS[sk].stages.forEach(st => { st.subj = sk; st.qs.forEach(q => { q.stage = st; q.subj = sk; ALLQ[q.id] = q; }); });
   PT = c.placement; PT.forEach(q => { q.stage = PT_STAGE; ALLQ[q.id] = q; });
   RANKS = c.ranks; LINES = c.lines; ENGLISH = c.english || null; HOBBY = Array.isArray(c.hobbyLines) ? c.hobbyLines : []; TESTFIX = Array.isArray(c.testFix) ? c.testFix : []; ADVICE = c.advice; INTRO = c.intro; GROW = c.grow;
+  QUOTES = Array.isArray(c.quotes) ? c.quotes : [];
   LV_ITEMS = c.lvItems; STREAK_ITEMS = c.streakItems; SPECIAL_ITEMS = c.specialItems || {}; TPRESETS = c.testPresets || [];
   CONTENT_VERSION = c.version || "";
 }
