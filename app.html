@@ -543,6 +543,16 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
 .quotes .qtext{font-size:15px}
 .quotes .qfrom,.quotes .qorig{font-size:12px;color:var(--soft)}
 .quotes .qmio{color:var(--pink);font-size:13px}
+.welcome{position:fixed;inset:0;z-index:100;background:rgba(28,27,51,.72);display:flex;overflow:auto;padding:16px}
+.welcome .wcard{margin:auto;width:100%;max-width:380px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px 16px;text-align:center}
+.welcome .wcard>.mio{display:block;width:100%;height:auto;max-height:44vh;background:#E3F4FF;border-radius:16px;animation:welcomeIn .7s ease-out}
+.welcome .mio .e-normal{transform:translate(0,-24px) scale(1,1.2)}
+.welcome .mio .m-normal,.welcome .mio .brow-n{display:none}
+.welcome .mio .m-happy,.welcome .mio .brow-sad{display:inline}
+.welcome .wbig{font-family:var(--display);font-size:21px;margin:12px 0 8px;color:var(--pink)}
+.welcome .wpraise{font-size:15px;font-weight:700;margin:0 0 12px;line-height:1.7}
+.welcome .next{margin-top:0}
+@keyframes welcomeIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 #say small{display:block}
 #say .qtlabel{font-size:11px;color:var(--pink);letter-spacing:.06em}
 #say .qt{font-size:15px;color:var(--ink)}
@@ -1310,6 +1320,8 @@ async function initServer(){
       if (r && (ROLE === "family" || (r.updatedAt||0) > (S.updatedAt||0) || (r.xp||0) > (S.xp||0))) { S = Object.assign(fresh(), JSON.parse(JSON.stringify(r))); localSave(); applyStage(); applyWall(); renderTop(); }
       else if (ROLE === "kid" && S.updatedAt) remoteSave();
       setSave("cloud");
+      /* レア変身の抽選とテストの直しは、記録を読みこめた後でないと動かないので、ここで必ず行う */
+      applyStage(); renderTop();
     } else if (j.error === "bad_key" || j.error === "no_key") {
       try { localStorage.removeItem(KEY+"-fam"); } catch(e){} FAMKEY = null;
       setupView(j.error === "no_key" ? "サーバーに合言葉がまだ登録されていません。もう一度設定してください。" : "合言葉がちがうみたいです。もう一度入れてください。"); return;
@@ -1713,8 +1725,31 @@ function greet(){
   if ((gap === null || gap <= 1) && !S.today.sessions && HOBBY.length && Math.random() < 0.3) { say(hobbyLine(), "happy"); return; }
   if (gap === 0) { say(S.today.sessions ? `おかえり！ 今日${S.today.sessions+1}回目だね。すごい` : timeLine(), S.today.sessions?"happy":"normal"); return; }
   if (gap === null || gap === 1) { say(gap===1 && S.streak>=2 ? `${timeLine()}　今日で${S.streak+1}日連続になるよ！` : timeLine()); return; }
-  say(gap === 2 ? "昨日は会えなかったね…。勉強できなかったの、ちょっとさみしかったな" : `${gap-1}日ぶりだね…。ずっと待ってたよ`, "sad");
-  setTimeout(()=>{ if ($("growBtn")) say("でも、今日来てくれたからOK！ " + timeLine(), "happy"); }, 3500);
+  /* 2日以上あいた：お休み1回につき一度だけ、顔のアップで「おかえり」 */
+  if (S.welcomeFor !== S.lastDay) { welcomeBack(); return; }
+  say(`おかえり！ また会えてうれしい。${timeLine()}`, "happy");
+}
+function welcomeBack(){
+  if (canRemember()) { S.welcomeFor = S.lastDay; save(); }
+  say("おかえり！ 待ってたんだよ", "happy");
+  const face = mio.cloneNode(true);
+  face.removeAttribute("id"); face.classList.remove("bounce");
+  face.dataset.mood = "normal"; face.dataset.stage = "5"; face.dataset.crop = "bust";
+  face.setAttribute("viewBox", "42 46 116 124");
+  /* うるうるの涙 */
+  face.insertAdjacentHTML("beforeend", `<g fill="#BFE8FF" stroke="#4C9BE8" stroke-width="1.2"><path d="M62 124 q6 9 0 13 q-6 -4 0 -13Z"/><path d="M138 124 q6 9 0 13 q-6 -4 0 -13Z"/></g>`);
+  const box = document.createElement("div");
+  box.id = "welcome"; box.className = "welcome"; box.setAttribute("role", "dialog");
+  box.innerHTML = `<div class="wcard">${face.outerHTML}
+    <p class="wbig">おかえり、${NAME}！<br>本当に、待ってたんだよ。</p>
+    <p class="wpraise">もう一回、来てくれた。<br>それが、いちばんすごいことだよ。<br>お休みしたあとに、また開くのって勇気がいるよね。それができた${NAME}は、ほんとうにえらい！</p>
+    <button class="next" id="welcomeGo">ただいま！</button></div>`;
+  document.body.appendChild(box);
+  $("welcomeGo").onclick = ()=>{
+    box.remove();
+    say(`来てくれて、ほんとにありがとう。${timeLine()}`, "happy");
+    setTimeout(showQuote, 8000);
+  };
 }
 
 /* ---------- はじめての出会いと学力テスト ---------- */
@@ -2073,7 +2108,7 @@ function pickQuote(){
 }
 /* その日はじめてホームを開いたときに1回だけ確かめる */
 function showQuote(){
-  if (!QUOTES.length || !canRemember() || !$("growBtn")) return;
+  if (!QUOTES.length || !canRemember() || !$("growBtn") || $("welcome")) return;
   const t = dayStr(); if (S.quoteCheck === t) return;
   S.quoteCheck = t;
   const r = pickQuote();
@@ -2826,7 +2861,7 @@ function applyTestFix(){
   for (const f of TESTFIX) for (const t of S.tests) {
     /* 病気などで受けられないテスト：特訓モードと秒読みを止める（保護者から連絡があったとき、教材の testFix で指定） */
     if (f.absent) { const ak = t.id + ">absent";
-      if (!S.testFixed.includes(ak) && String(t.name||"").includes(f.match) && t.date === f.date) { t.absent = true; S.testFixed.push(ak); changed = true; absentNew = true; }
+      if (!S.testFixed.includes(ak) && String(t.name||"").includes(f.match) && t.date === f.date) { t.absent = true; S.testFixed.push(ak); changed = true; if (daysUntil(t.date) >= -7) absentNew = true; /* 何週間もたってから「体はだいじょうぶ？」とは言わない */ }
       continue; }
     const key = t.id + ">" + f.date;
     if (S.testFixed.includes(key) || !String(t.name||"").includes(f.match)) continue;
