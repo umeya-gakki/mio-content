@@ -503,6 +503,9 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
 .mio[data-stage="saber"] .st-5,.mio[data-stage="saber"] .st-saber,.mio[data-stage="saber"] .bgfull,.mio[data-stage="kotatsu"] .st-kotatsu{display:inline}
 /* レベルごとの変身（Lv.27〜）：黒板消しは顔も体も全部入れかわる */
 .mio[data-stage="eraser"] > :not(.st-eraser):not(.bgfull):not(.sparkle){display:none!important}
+/* Lv.61〜の変身 */
+.mio[data-stage="monk"] .st-monk,.mio[data-stage="darkknight"] .st-darkknight,.mio[data-stage="guitar"] .st-guitar,.mio[data-stage="angel"] .st-angel,.mio[data-stage="shopping"] .st-shopping,.mio[data-stage="supercar"] .st-supercar,.mio[data-stage="astro"] .st-astro,.mio[data-stage="octopus"] .st-octopus,.mio[data-stage="squirrel"] .st-squirrel,.mio[data-stage="beak"] .st-beak,.mio[data-stage="squirrel"] .st-5,.mio[data-stage="beak"] .st-5,.mio[data-stage="squirrel"] .bgfull,.mio[data-stage="beak"] .bgfull{display:inline}
+.mio[data-stage="monk"] .hair,.mio[data-stage="beak"] [class^="m-"]{display:none!important}
 .grow{display:flex;flex-direction:column;gap:6px;padding:14px 16px;text-align:left;width:100%;background:linear-gradient(160deg,#fff 55%,#EDE9FF)}
 .grow .ttl{font-family:var(--display);font-size:18px;line-height:1.3}
 .grow .sub{font-size:14px;font-weight:700;color:var(--soft)}
@@ -582,8 +585,50 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
         <path d="M16 214 q20 -8 40 0 M150 70 l30 0 M150 82 l22 0" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/>
         <rect x="120" y="234" width="40" height="5" fill="#FFF"/>
       </g>
+      <!-- Lv.61〜の変身の背景 -->
+      <g class="st st-monk">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#EFE2C4"/>
+        <path d="M2 90 L198 90 M2 190 L198 190 M2 290 L198 290 M50 6 L50 390 M150 6 L150 390" stroke="#B89A6A" stroke-width="3"/>
+        <rect x="2" y="390" width="196" height="64" fill="#9C7A4A"/>
+      </g>
+      <g class="st st-darkknight">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#1B1030"/>
+        <g fill="#fff"><circle cx="24" cy="40" r="2"/><circle cx="170" cy="30" r="1.5"/><circle cx="182" cy="150" r="2"/><circle cx="14" cy="190" r="1.5"/><circle cx="188" cy="300" r="1.5"/><circle cx="20" cy="330" r="2"/><circle cx="48" cy="22" r="1.2"/></g>
+      </g>
+      <g class="st st-guitar">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#3A1F63"/>
+        <path d="M30 6 L2 330 L76 330Z M170 6 L124 330 L198 330Z" fill="#FFD23F" opacity=".22"/>
+        <rect x="2" y="424" width="196" height="30" fill="#1C1B33"/>
+      </g>
+      <g class="st st-angel">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#CDEBFF"/>
+        <g fill="#fff"><circle cx="30" cy="70" r="14"/><circle cx="46" cy="64" r="18"/><circle cx="64" cy="72" r="12"/><circle cx="160" cy="140" r="12"/><circle cx="176" cy="134" r="16"/></g>
+      </g>
+      <g class="st st-shopping">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#FFF3DC"/>
+        <path d="M2 210 L198 210 M2 290 L198 290" stroke="#B98B52" stroke-width="7"/>
+        <g stroke="#1C1B33" stroke-width="2"><rect x="8" y="176" width="16" height="30" fill="#FF8A3D"/><rect x="28" y="184" width="16" height="22" fill="#4C7DFF"/><circle cx="176" cy="195" r="11" fill="#E5484D"/><circle cx="160" cy="197" r="9" fill="#FFD23F"/><rect x="160" y="254" width="30" height="32" fill="#21BFA8"/><rect x="10" y="260" width="26" height="26" fill="#FF9EBB"/></g>
+        <rect x="8" y="24" width="62" height="30" rx="4" fill="#E5484D" stroke="#1C1B33" stroke-width="2.5"/>
+        <text x="39" y="46" text-anchor="middle" font-size="18" font-family="Dela Gothic One, sans-serif" fill="#FFD23F">特売</text>
+      </g>
+      <g class="st st-supercar">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#FFD9B8"/>
+        <circle cx="164" cy="62" r="24" fill="#FF9A5A"/>
+        <path d="M2 300 L2 250 L30 250 L30 220 L54 220 L54 300Z M150 300 L150 230 L176 230 L176 260 L198 260 L198 300Z" fill="#A87A9C"/>
+        <rect x="2" y="396" width="196" height="58" fill="#6A6878"/>
+      </g>
+      <g class="st st-astro">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#141833"/>
+        <g fill="#fff"><circle cx="20" cy="30" r="2"/><circle cx="182" cy="44" r="2"/><circle cx="190" cy="190" r="1.5"/><circle cx="12" cy="210" r="1.5"/><circle cx="30" cy="370" r="2"/><circle cx="176" cy="290" r="1.5"/><circle cx="60" cy="16" r="1.2"/></g>
+        <circle cx="180" cy="420" r="50" fill="#4C9BE8"/><path d="M146 398 q20 -10 30 4 q14 4 8 18 q-20 6 -22 -8 q-18 -2 -16 -14Z" fill="#5BAA3C"/>
+      </g>
+      <g class="st st-octopus">
+        <rect x="2" y="6" width="196" height="448" rx="12" fill="#BFE8F5"/>
+        <g fill="#fff" stroke="#6FB8D8" stroke-width="1.5"><circle cx="24" cy="120" r="7"/><circle cx="34" cy="96" r="4"/><circle cx="174" cy="90" r="9"/><circle cx="182" cy="180" r="5"/><circle cx="18" cy="260" r="5"/></g>
+        <path d="M2 430 q25 -16 50 0 t50 0 t50 0 t46 0 L198 454 L2 454Z" fill="#E8C98A"/>
+      </g>
       <!-- back hair (short bob) -->
-      <path d="M44 120 C38 70 66 40 100 40 C136 40 164 70 156 120 L158 150 L148 140 L146 156 L136 146 L64 146 L54 156 L52 140 L42 150Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+      <path class="hair" d="M44 120 C38 70 66 40 100 40 C136 40 164 70 156 120 L158 150 L148 140 L146 156 L136 146 L64 146 L54 156 L52 140 L42 150Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
       <g class="st st-1">
       <path d="M26 230 C28 200 50 182 80 176 L120 176 C150 182 172 198 176 230Z" fill="#F3F2FA" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
       <path d="M78 178 C86 192 114 192 122 178" fill="none" stroke="#1C1B33" stroke-width="3"/>
@@ -1015,20 +1060,124 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
         <path d="M56 280 q6 -4 12 0 M132 282 q6 -4 12 0" fill="none" stroke="#FF9A1F" stroke-width="4" stroke-linecap="round"/>
         <text x="40" y="200" text-anchor="middle" font-size="14" font-family="Dela Gothic One, sans-serif" fill="#E5484D" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(-8 40 200)">ぬくぬく〜</text>
       </g>
+      <!-- Lv.61〜の変身の体 -->
+      <g class="st st-monk">
+        <path d="M40 440 L56 196 C60 182 78 176 92 174 L108 174 C122 176 140 182 144 196 L160 440Z" fill="#4A4458" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M80 176 L100 214 L120 176" fill="#fff" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M56 196 L76 182 L152 338 L150 392 L120 372Z" fill="#E8932E" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M70 204 L140 344 M92 236 L80 250 M112 276 L100 290 M132 316 L120 330" stroke="#FFD23F" stroke-width="2.5"/>
+        <path d="M56 198 C36 240 30 280 34 314 L72 310 C68 270 66 240 70 208Z M144 198 C164 240 170 280 166 314 L128 310 C132 270 134 240 130 208Z" fill="#4A4458" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="88" cy="300" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="112" cy="300" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M100 300 m-16 4 a16 24 0 1 0 32 0" fill="none" stroke="#6B3F22" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10"/>
+        <path d="M60 440 L92 440 L94 450 L56 450Z M108 440 L140 440 L144 450 L106 450Z" fill="#fff" stroke="#1C1B33" stroke-width="2.5"/>
+        <text x="28" y="166" text-anchor="middle" font-size="15" font-family="Dela Gothic One, sans-serif" fill="#1C1B33">喝！</text>
+      </g>
+      <g class="st st-darkknight">
+        <path d="M58 188 C24 260 12 370 8 446 L192 446 C188 370 176 260 142 188Z" fill="#14101F" stroke="#8A6AD8" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="70" y="330" width="24" height="112" rx="6" fill="#2B2740" stroke="#1C1B33" stroke-width="3"/><rect x="106" y="330" width="24" height="112" rx="6" fill="#2B2740" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M64 420 L96 420 L96 448 L60 448Z M104 420 L136 420 L140 448 L104 448Z" fill="#0D0B16" stroke="#C3CBDC" stroke-width="2"/>
+        <path d="M60 336 L62 192 C70 180 86 174 100 174 C114 174 130 180 138 192 L140 336Z" fill="#232038" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M76 204 L100 262 L124 204 M70 296 L130 296" fill="none" stroke="#C3CBDC" stroke-width="3"/>
+        <path d="M100 232 l12 16 -12 16 -12 -16Z" fill="#B47CFF" stroke="#fff" stroke-width="1.5"/>
+        <path d="M34 210 C40 180 62 176 72 188 L66 214Z M166 210 C160 180 138 176 128 188 L134 214Z" fill="#2B2740" stroke="#C3CBDC" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M46 204 C38 240 38 270 42 298 L60 300 C58 268 62 238 68 212Z M154 204 C164 236 166 262 168 290 L150 294 C146 264 140 238 132 212Z" fill="#232038" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M168 440 L168 190" stroke="#C3CBDC" stroke-width="6" stroke-linecap="round"/>
+        <path d="M168 160 l13 20 -13 20 -13 -20Z" fill="#B47CFF" stroke="#fff" stroke-width="2"/>
+        <circle cx="51" cy="306" r="9" fill="#2B2740" stroke="#C3CBDC" stroke-width="2"/><circle cx="166" cy="296" r="9" fill="#2B2740" stroke="#C3CBDC" stroke-width="2"/>
+      </g>
+      <g class="st st-guitar">
+        <path d="M66 300 L60 424 L90 424 L99 320 L101 320 L110 424 L140 424 L134 300Z" fill="#3B5BA5" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M56 424 L92 424 L94 448 L52 448Z M108 424 L144 424 L148 448 L106 448Z" fill="#E5484D" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M56 302 L58 196 C62 182 78 176 92 174 L108 174 C122 176 138 182 142 196 L144 302Z" fill="#23232F" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <text x="100" y="222" text-anchor="middle" font-size="15" font-family="Dela Gothic One, sans-serif" fill="#FFD23F">ROCK</text>
+        <path d="M58 198 C38 230 34 266 52 300 L70 292 C56 264 60 236 70 210Z" fill="#23232F" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M76 190 L120 300" stroke="#8A5A2B" stroke-width="5"/>
+        <path d="M112 272 L178 196" stroke="#C8925A" stroke-width="12"/>
+        <path d="M112 272 L178 196" stroke="#1C1B33" stroke-width="1.5"/>
+        <path d="M170 190 L184 178 L196 190 L182 204Z" fill="#E5484D" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M54 300 C50 272 78 262 92 274 C100 280 112 268 122 270 C132 280 118 290 124 300 C140 324 120 348 96 340 C76 362 40 342 54 300Z" fill="#E5484D" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="80" y="294" width="26" height="22" rx="4" fill="#fff" stroke="#1C1B33" stroke-width="2" transform="rotate(-48 93 305)"/>
+        <path d="M142 196 C160 222 162 244 150 258 L134 248 C142 236 138 224 130 208Z" fill="#23232F" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="72" cy="302" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="143" cy="253" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <g font-size="24" font-weight="900" fill="#fff"><text x="16" y="200">♪</text><text x="26" y="380">♫</text><text x="166" y="330">♪</text></g>
+        <text x="158" y="392" text-anchor="middle" font-size="15" font-family="Dela Gothic One, sans-serif" fill="#FFD23F" stroke="#1C1B33" stroke-width="3" paint-order="stroke">ギュイーン</text>
+      </g>
+      <g class="st st-angel">
+        <g fill="#fff" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round">
+          <path d="M70 210 C40 170 6 172 6 196 C6 212 16 214 14 226 C12 240 26 244 26 256 C28 270 46 266 52 272 C62 268 70 248 72 232Z"/>
+          <path d="M130 210 C160 170 194 172 194 196 C194 212 184 214 186 226 C188 240 174 244 174 256 C172 270 154 266 148 272 C138 268 130 248 128 232Z"/>
+        </g>
+        <path d="M52 420 L62 196 C66 182 80 176 92 174 L108 174 C120 176 134 182 138 196 L148 420 C116 434 84 434 52 420Z" fill="#FFFDF5" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 176 C90 190 110 190 116 176 M64 262 C88 272 112 272 136 262" fill="none" stroke="#FFC93C" stroke-width="5"/>
+        <path d="M84 290 L78 412 M116 290 L122 412" stroke="#D8D2C0" stroke-width="2.5"/>
+        <path d="M62 198 C52 226 62 250 86 254 L90 238 C78 234 72 222 74 208Z M138 198 C148 226 138 250 114 254 L110 238 C122 234 128 222 126 208Z" fill="#FFFDF5" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="93" cy="246" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="107" cy="246" r="8" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <ellipse cx="86" cy="434" rx="10" ry="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><ellipse cx="114" cy="434" rx="10" ry="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <g class="st st-shopping">
+        <path d="M68 300 L66 428 L92 428 L99 320 L101 320 L108 428 L134 428 L132 300Z" fill="#7A8CB8" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M62 428 L94 428 L94 448 L58 448Z M106 428 L138 428 L142 448 L106 448Z" fill="#fff" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M54 312 L58 196 C62 182 78 176 92 174 L108 174 C122 176 138 182 142 196 L146 312Z" fill="#F2A65A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 176 L100 232 L116 176Z" fill="#fff" stroke="#1C1B33" stroke-width="2"/>
+        <path d="M58 198 C46 232 42 262 44 290 L60 292 C60 266 64 236 72 208Z M142 198 C160 224 168 244 164 262 L148 262 C148 242 140 226 130 208Z" fill="#F2A65A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M152 322 L156 236 M164 322 L172 244" stroke="#5BAA3C" stroke-width="7" stroke-linecap="round"/>
+        <path d="M153 322 L154 288 M165 322 L167 292" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <rect x="174" y="276" width="18" height="44" rx="2" fill="#fff" stroke="#1C1B33" stroke-width="2.5"/><rect x="174" y="290" width="18" height="14" fill="#4C7DFF"/>
+        <path d="M136 296 C136 252 190 252 190 296" fill="none" stroke="#1C1B33" stroke-width="4"/>
+        <path d="M124 306 L198 306 L188 362 L134 362Z" fill="#E5484D" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M140 316 L144 352 M161 316 L161 352 M182 316 L178 352" stroke="#fff" stroke-width="3" opacity=".7"/>
+        <circle cx="158" cy="266" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="52" cy="298" r="9" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <g class="st st-supercar">
+        <path d="M112 342 L150 262 L196 250 L194 282 L150 346Z" fill="#D8283C" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M128 326 L156 272 L186 264 L150 326Z" fill="#9FD8FF" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M4 400 C6 372 26 366 56 360 L96 336 C120 326 150 332 172 352 L196 364 L196 408 L4 412Z" fill="#E5344A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M10 384 L40 380 M150 372 L190 378" stroke="#FFE27A" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#23232F" stroke="#1C1B33" stroke-width="3"><circle cx="38" cy="410" r="24"/><circle cx="164" cy="410" r="24"/></g>
+        <g fill="#C3CBDC"><circle cx="38" cy="410" r="10"/><circle cx="164" cy="410" r="10"/></g>
+        <rect x="84" y="388" width="10" height="50" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><rect x="106" y="388" width="10" height="50" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+        <path d="M80 434 L96 434 L96 446 L74 446Z M104 434 L120 434 L126 446 L104 446Z" fill="#1C1B33"/>
+        <path d="M64 402 C72 340 82 310 80 280 C72 250 66 220 70 194 C78 180 90 176 92 174 L108 174 C110 176 122 180 130 194 C134 220 128 250 120 280 C118 310 128 340 136 402 C112 412 88 412 64 402Z" fill="#2F2A5E" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M80 280 L120 280" stroke="#FFD23F" stroke-width="5"/>
+        <path d="M86 184 C90 204 110 204 114 184" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 9"/>
+        <path d="M70 198 C56 232 50 256 54 276 L66 276 C68 250 72 230 78 214Z M130 198 C146 220 152 244 140 262 L130 254 C136 242 130 226 122 214Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="128" y="254" width="26" height="18" rx="5" fill="#FFD23F" stroke="#1C1B33" stroke-width="2.5"/>
+        <g fill="#fff" stroke="#1C1B33" stroke-width="1.5"><path d="M24 210 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z"/><path d="M178 180 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z"/></g>
+      </g>
+      <g class="st st-astro">
+        <rect x="24" y="200" width="30" height="100" rx="8" fill="#9AA3B8" stroke="#1C1B33" stroke-width="3"/><rect x="146" y="200" width="30" height="100" rx="8" fill="#9AA3B8" stroke="#1C1B33" stroke-width="3"/>
+        <rect x="58" y="300" width="36" height="124" rx="12" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3"/><rect x="106" y="300" width="36" height="124" rx="12" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3"/>
+        <path d="M54 418 L96 418 L96 448 L48 448Z M104 418 L146 418 L152 448 L104 448Z" fill="#9AA3B8" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 312 L50 196 C58 180 76 174 92 174 L108 174 C124 174 142 180 150 196 L154 312Z" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="70" y="220" width="60" height="44" rx="6" fill="#C3CBDC" stroke="#1C1B33" stroke-width="2.5"/>
+        <circle cx="84" cy="236" r="6" fill="#E5484D"/><circle cx="102" cy="236" r="6" fill="#FFD23F"/><circle cx="118" cy="236" r="6" fill="#21BFA8"/><rect x="80" y="250" width="40" height="7" rx="3" fill="#1C2440"/>
+        <text x="100" y="296" text-anchor="middle" font-size="14" font-family="Dela Gothic One, sans-serif" fill="#2F5BD8">MIO</text>
+        <path d="M52 198 C32 228 24 260 28 290 L54 294 C54 266 60 240 70 212Z M148 198 C168 218 180 198 184 168 L160 162 C156 186 146 196 130 210Z" fill="#F4F6FB" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="40" cy="300" r="13" fill="#E5484D" stroke="#1C1B33" stroke-width="3"/><circle cx="173" cy="158" r="13" fill="#E5484D" stroke="#1C1B33" stroke-width="3"/>
+      </g>
+      <g class="st st-octopus">
+        <g fill="none" stroke-linecap="round">
+          <path id="octo-arms" d="M62 270 C20 280 10 320 30 340 C44 354 56 336 44 328 M138 270 C180 280 190 320 170 340 C156 354 144 336 156 328 M70 288 C40 320 56 370 28 390 C12 400 8 380 20 376 M130 288 C160 320 144 370 172 390 C188 400 192 380 180 376 M84 298 C66 350 90 390 64 420 C50 434 36 420 46 410 M116 298 C134 350 110 390 136 420 C150 434 164 420 154 410 M96 302 C94 360 108 390 92 436 M108 302 C114 350 96 380 112 426" stroke="#1C1B33" stroke-width="22"/>
+          <path d="M62 270 C20 280 10 320 30 340 C44 354 56 336 44 328 M138 270 C180 280 190 320 170 340 C156 354 144 336 156 328 M70 288 C40 320 56 370 28 390 C12 400 8 380 20 376 M130 288 C160 320 144 370 172 390 C188 400 192 380 180 376 M84 298 C66 350 90 390 64 420 C50 434 36 420 46 410 M116 298 C134 350 110 390 136 420 C150 434 164 420 154 410 M96 302 C94 360 108 390 92 436 M108 302 C114 350 96 380 112 426" stroke="#EE6A5E" stroke-width="16"/>
+        </g>
+        <g fill="#FFD3C8"><circle cx="38" cy="300" r="4"/><circle cx="162" cy="300" r="4"/><circle cx="46" cy="368" r="4"/><circle cx="154" cy="368" r="4"/><circle cx="80" cy="356" r="4"/><circle cx="120" cy="356" r="4"/><circle cx="74" cy="398" r="4"/><circle cx="126" cy="398" r="4"/><circle cx="98" cy="340" r="4"/><circle cx="108" cy="380" r="4"/></g>
+        <path d="M54 270 C44 214 68 170 100 170 C132 170 156 214 146 270 C140 312 60 312 54 270Z" fill="#EE6A5E" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#FFD3C8"><circle cx="76" cy="240" r="8"/><circle cx="122" cy="262" r="6"/><circle cx="116" cy="212" r="5"/></g>
+      </g>
       <!-- face -->
       <path d="M52 104 C52 72 74 58 100 58 C126 58 148 72 148 104 C148 134 130 156 100 164 C70 156 52 134 52 104Z" fill="#FFE6DA" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
       <!-- ear + stud -->
       <path d="M146 112 q12 -4 10 12 q-2 12 -12 10" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
       <circle cx="150" cy="134" r="2.6" fill="#C9D3E6" stroke="#1C1B33" stroke-width="1.5"/>
       <!-- side locks -->
-      <path d="M54 92 C48 112 50 136 58 156 L62 140 L66 150 C64 128 64 108 70 94Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+      <path class="hair" d="M54 92 C48 112 50 136 58 156 L62 140 L66 150 C64 128 64 108 70 94Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
       <!-- bangs: strands falling over the eyes -->
-      <path d="M50 100 C48 62 74 44 102 44 C130 44 154 62 150 104 L144 94 L140 110 L132 88 L126 108 L118 84 L110 116 L104 86 L96 104 L90 84 L82 112 L76 88 L68 106 L64 92 Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M86 56 q-8 18 -6 36 M112 54 q4 20 0 40 M132 64 q6 14 6 28" fill="none" stroke="#5E5A8C" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M70 62 q12 -10 26 -10" fill="none" stroke="#B4B0DE" stroke-width="4" stroke-linecap="round"/>
+      <path class="hair" d="M50 100 C48 62 74 44 102 44 C130 44 154 62 150 104 L144 94 L140 110 L132 88 L126 108 L118 84 L110 116 L104 86 L96 104 L90 84 L82 112 L76 88 L68 106 L64 92 Z" fill="#7D78AE" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+      <path class="hair" d="M86 56 q-8 18 -6 36 M112 54 q4 20 0 40 M132 64 q6 14 6 28" fill="none" stroke="#5E5A8C" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="hair" d="M70 62 q12 -10 26 -10" fill="none" stroke="#B4B0DE" stroke-width="4" stroke-linecap="round"/>
       <!-- hairpins -->
-      <rect x="126" y="70" width="20" height="6" rx="3" fill="#FF9EBB" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 136 73)"/>
-      <rect x="128" y="80" width="18" height="5" rx="2.5" fill="#FFD23F" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 137 82)"/>
+      <rect class="hair" x="126" y="70" width="20" height="6" rx="3" fill="#FF9EBB" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 136 73)"/>
+      <rect class="hair" x="128" y="80" width="18" height="5" rx="2.5" fill="#FFD23F" stroke="#1C1B33" stroke-width="2" transform="rotate(-20 137 82)"/>
       <!-- eyes normal: cool half-lidded -->
       <g class="e-normal">
         <defs>
@@ -1177,6 +1326,60 @@ body[data-boost="day"]::after{box-shadow:inset 0 0 50px rgba(232,164,0,.35)}
         <text x="100" y="319" text-anchor="middle" font-size="13" font-family="Dela Gothic One, sans-serif" fill="#2F43A0">ミオ</text>
         <path d="M34 250 L16 236 M166 250 L184 236" stroke="#1C1B33" stroke-width="4" stroke-linecap="round"/>
         <circle cx="14" cy="234" r="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/><circle cx="186" cy="234" r="6" fill="#FFE6DA" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <!-- Lv.61〜の変身の頭まわり -->
+      <g class="st st-monk">
+        <path d="M52 108 C46 62 70 42 100 42 C130 42 154 62 148 108 C140 90 122 86 100 86 C78 86 60 90 52 108Z" fill="#FFE6DA"/>
+        <path d="M52 108 C46 62 70 42 100 42 C130 42 154 62 148 108" fill="none" stroke="#1C1B33" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 76 C68 48 132 48 142 76 C124 66 76 66 58 76Z" fill="#9C98C4" opacity=".35"/>
+        <path d="M72 60 q10 -8 22 -8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="st st-darkknight">
+        <path d="M46 100 C44 54 68 36 100 36 C132 36 156 54 154 100 C140 88 122 90 100 98 C78 90 60 88 46 100Z" fill="#14101F" stroke="#C3CBDC" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M56 60 C36 52 30 32 36 16 C44 34 56 42 74 44Z M144 60 C164 52 170 32 164 16 C156 34 144 42 126 44Z" fill="#14101F" stroke="#C3CBDC" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 48 l9 14 -9 16 -9 -16Z" fill="#B47CFF" stroke="#fff" stroke-width="1.5"/>
+      </g>
+      <g class="st st-angel">
+        <ellipse cx="100" cy="24" rx="40" ry="10" fill="none" stroke="#1C1B33" stroke-width="10"/>
+        <ellipse cx="100" cy="24" rx="40" ry="10" fill="none" stroke="#FFD23F" stroke-width="6"/>
+      </g>
+      <g class="st st-supercar">
+        <path d="M62 64 L94 62 L91 74 C84 80 70 80 65 74Z M106 62 L138 64 L135 74 C130 80 116 80 109 74Z" fill="#23232F" stroke="#FFD23F" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M94 65 L106 65" stroke="#FFD23F" stroke-width="3"/>
+      </g>
+      <g class="st st-astro">
+        <circle cx="100" cy="106" r="80" fill="#BFE8FF" opacity=".16"/>
+        <circle cx="100" cy="106" r="80" fill="none" stroke="#1C1B33" stroke-width="8"/>
+        <circle cx="100" cy="106" r="80" fill="none" stroke="#E9F6FF" stroke-width="4"/>
+        <path d="M38 80 q10 -30 40 -42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <rect x="56" y="178" width="88" height="14" rx="7" fill="#9AA3B8" stroke="#1C1B33" stroke-width="3"/>
+      </g>
+      <g class="st st-octopus">
+        <text x="166" y="246" text-anchor="middle" font-size="15" font-family="Dela Gothic One, sans-serif" fill="#2F43A0" stroke="#fff" stroke-width="3" paint-order="stroke">にゅる〜</text>
+      </g>
+      <g class="st st-squirrel">
+        <path d="M36 188 C2 190 -2 146 20 132 C38 122 54 136 46 150 C40 160 28 152 32 144 C20 148 18 172 44 172Z" fill="#B5713A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M26 142 C14 150 14 168 28 176" fill="none" stroke="#E0A86C" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="50" cy="178" rx="18" ry="19" fill="#C8854A" stroke="#1C1B33" stroke-width="3"/>
+        <ellipse cx="54" cy="182" rx="9" ry="12" fill="#FBE5C4"/>
+        <path d="M44 142 L44 130 L54 140Z M62 140 L70 130 L70 146Z" fill="#C8854A" stroke="#1C1B33" stroke-width="2.5" stroke-linejoin="round"/>
+        <ellipse cx="57" cy="152" rx="17" ry="15" fill="#C8854A" stroke="#1C1B33" stroke-width="3"/>
+        <circle cx="52" cy="149" r="3" fill="#1C1B33"/><circle cx="65" cy="149" r="3" fill="#1C1B33"/><circle cx="53" cy="148" r="1" fill="#fff"/><circle cx="66" cy="148" r="1" fill="#fff"/>
+        <path d="M57 157 l6 0 -3 3Z" fill="#1C1B33"/>
+        <ellipse cx="62" cy="176" rx="7" ry="9" fill="#8A5A2B" stroke="#1C1B33" stroke-width="2"/><path d="M55 171 q7 -7 14 0Z" fill="#5A3A1E" stroke="#1C1B33" stroke-width="2"/>
+        <ellipse cx="44" cy="197" rx="10" ry="4" fill="#C8854A" stroke="#1C1B33" stroke-width="2.5"/><ellipse cx="64" cy="196" rx="10" ry="4" fill="#C8854A" stroke="#1C1B33" stroke-width="2.5"/>
+      </g>
+      <g class="st st-beak">
+        <g class="ce-n">
+          <path d="M82 146 C86 136 114 136 118 146 L100 168Z" fill="#FFB020" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M83 147 Q100 154 117 147" fill="none" stroke="#1C1B33" stroke-width="2.4"/>
+        </g>
+        <g class="ce-h">
+          <path d="M84 150 L100 176 L116 150Z" fill="#E8901A" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M80 146 C86 130 114 130 120 146 Q100 156 80 146Z" fill="#FFB020" stroke="#1C1B33" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+        <circle cx="93" cy="142" r="1.5" fill="#1C1B33"/><circle cx="107" cy="142" r="1.5" fill="#1C1B33"/>
+        <text x="164" y="176" text-anchor="middle" font-size="15" font-family="Dela Gothic One, sans-serif" fill="#E8901A" stroke="#fff" stroke-width="3" paint-order="stroke">ピヨ！</text>
       </g>
       <g class="sparkle" fill="#FFD23F" stroke="#1C1B33" stroke-width="2" stroke-linejoin="round">
         <path d="M22 58 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/>
